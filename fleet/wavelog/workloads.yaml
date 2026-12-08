@@ -110,7 +110,7 @@ spec:
         envFrom:
         - secretRef:
             name: wavelog-main-env
-        image: ghcr.io/wavelog/wavelog@sha256:68b5a8668f754def14591012084f4772e207a4f7fa017e4c5fa8c0e58e0e1ce7
+        image: ghcr.io/wavelog/wavelog@sha256:b8605a8ffaadabf3c2356c5455bb65ad8fdb2605ae6473ef02d12d7f2415b9ad
         imagePullPolicy: IfNotPresent
         name: wavelog-main
         ports:
