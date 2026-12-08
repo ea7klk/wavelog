@@ -23,10 +23,16 @@ spec:
         - mariadbd
         command:
         - docker-entrypoint.sh
+        env:
+        # 11.3 -> 11.8 is a major-version jump: the entrypoint must run
+        # mariadb-upgrade once against the existing datadir. It is a no-op
+        # on every later start, so it is safe to leave enabled.
+        - name: MARIADB_AUTO_UPGRADE
+          value: "1"
         envFrom:
         - secretRef:
             name: wavelog-db-env
-        image: mariadb@sha256:e101f9db31916a5d4d7d594dd0dd092fb23ab4f499f1d7a7425d1afd4162c4bc
+        image: mariadb@sha256:18a884978dccdcf201eafc7a38d0ca86fec6d37000abf68da951337e1abb4529
         imagePullPolicy: IfNotPresent
         name: wavelog-db
         ports:
