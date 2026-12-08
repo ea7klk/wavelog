@@ -102,12 +102,16 @@ spec:
         app.kubernetes.io/name: wavelog-main
     spec:
       automountServiceAccountToken: false
+      # Rely on the image ENTRYPOINT (/usr/local/bin/entrypoint.sh) with its
+      # default CMD apache2-foreground. Up to 2.1.1 the image baked its PHP
+      # limits into /usr/local/etc/php/conf.d/wavelog.ini, so overriding the
+      # entrypoint here was harmless. From 3.2.x the same limits
+      # (memory_limit 256M, upload/post 64M, max_execution_time 600) are
+      # written by the entrypoint at start-up, and it also locks the
+      # installer and runs the cron daemon. Overriding it silently reverted
+      # uploads to the stock 2M limit.
       containers:
-      - args:
-        - apache2-foreground
-        command:
-        - docker-php-entrypoint
-        envFrom:
+      - envFrom:
         - secretRef:
             name: wavelog-main-env
         image: ghcr.io/wavelog/wavelog@sha256:b8605a8ffaadabf3c2356c5455bb65ad8fdb2605ae6473ef02d12d7f2415b9ad
